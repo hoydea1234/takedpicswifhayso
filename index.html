@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#e8f4fb" />
+  <meta name="description" content="選擇相框、倒數連拍四張，製作專屬拍貼相片條。" />
+  <title>takedpicswifhayso</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<div class="page-shell">
+  <main class="studio">
+    <div class="intro"><h1>takedpicswifhayso</h1></div>
+    <ol class="progress" aria-label="拍貼步驟"><li data-progress="1" aria-current="step"><span>01</span> 選相框</li><li data-progress="2"><span>02</span> 設定倒數</li><li data-progress="3"><span>03</span> 拍四張</li><li data-progress="4"><span>04</span> 完成</li></ol>
+
+    <section id="stepTemplate" class="step-panel" aria-labelledby="templateTitle">
+      <div class="panel-heading"><h2 id="templateTitle">揀D</h2></div>
+      <div class="template-grid" role="group" aria-label="相框款式">
+        <button class="template-choice is-selected" type="button" data-template="blue" aria-pressed="true"><span class="template-thumb blue-thumb"><img src="./assets/blue-template.png" alt="藍白玉桂狗四格模板" /></span><span class="template-copy"><strong>玉桂手打狗</strong></span><span class="choice-check" aria-hidden="true">✓</span></button>
+        <button class="template-choice" type="button" data-template="red" aria-pressed="false"><span class="template-thumb red-thumb"><img src="./assets/red-template.png" alt="紅色聖誕四格模板" /></span><span class="template-copy"><strong>他媽媽</strong></span><span class="choice-check" aria-hidden="true">✓</span></button>
+      </div>
+      <div class="panel-footer"><span>01 — 04</span><button id="nextToTimer" class="primary-button" type="button">下一步：設定倒數</button></div>
+    </section>
+
+    <section id="stepTimer" class="step-panel" aria-labelledby="timerTitle" hidden>
+      <div class="panel-heading"><h2 id="timerTitle">準備好，倒數開始。</h2><p>每張照片都會重新倒數，讓你有時間換個姿勢。</p></div>
+      <fieldset class="timer-options"><legend>每張照片倒數時間</legend><label><input type="radio" name="timer" value="3" checked /><span><strong>03</strong><small>秒</small></span></label><label><input type="radio" name="timer" value="5" /><span><strong>05</strong><small>秒</small></span></label><label><input type="radio" name="timer" value="10" /><span><strong>10</strong><small>秒</small></span></label></fieldset>
+      <div class="panel-footer"><button id="backToTemplate" class="text-button" type="button">返回選相框</button><button id="nextToCamera" class="primary-button" type="button">下一步：開始拍照</button></div>
+    </section>
+
+    <section id="stepCamera" class="step-panel" aria-labelledby="cameraTitle" hidden>
+      <div class="panel-heading"><h2 id="cameraTitle">鏡頭準備好了嗎？</h2><p>選擇開啟相機連拍，或一次上傳四張照片。</p></div>
+      <div id="cameraEmpty" class="camera-empty"><div class="camera-placeholder" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div><div class="camera-methods"><button id="openCamera" class="primary-button" type="button">開啟相機</button><label class="upload-button" for="photoUpload">上傳四張照片</label><input id="photoUpload" type="file" accept="image/*" multiple /></div></div>
+      <div id="cameraStage" class="camera-stage" hidden><div class="camera-frame"><video id="cameraVideo" autoplay playsinline muted aria-label="相機即時畫面"></video><div id="countdown" class="countdown" aria-live="assertive" hidden></div><div id="flash" class="flash" aria-hidden="true"></div></div><p id="shotProgress" class="shot-progress">準備拍攝 4 張照片</p><div class="camera-actions"><button id="startCapture" class="primary-button" type="button">開始四格連拍</button><button id="closeCamera" class="text-button" type="button">關閉相機</button></div></div>
+      <div class="panel-footer"><button id="backToTimer" class="text-button" type="button">返回設定倒數</button><span>照片只保留在你的瀏覽器</span></div>
+    </section>
+
+    <section id="stepResult" class="step-panel" aria-labelledby="resultTitle" hidden>
+      <div class="panel-heading"><h2 id="resultTitle">這一刻，收好了。</h2><p>試試另一款相框，選好後下載你的相片條。</p></div>
+      <div class="result-layout"><div class="result-display"><img id="stripResult" alt="完成的四格拍貼相片條" /></div><div class="result-controls"><div class="result-template-choices" role="group" aria-label="完成照片的相框款式"><button class="result-choice is-selected" type="button" data-template="blue" aria-pressed="true"><span class="swatch blue-swatch"></span>玉桂手打狗</button><button class="result-choice" type="button" data-template="red" aria-pressed="false"><span class="swatch red-swatch"></span>他媽媽</button></div><button id="downloadStrip" class="primary-button download-button" type="button">下載相片條 PNG</button><button id="retake" class="text-button retake-button" type="button">重新拍照</button></div></div>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite">照片不會上傳，所有處理都在你的瀏覽器完成。</p>
+  </main>
+</div>
+<canvas id="outputCanvas" hidden></canvas>
+</body>
+</html>
